@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a new account.">
+    <title>Register | Simple Login System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="auth-card" aria-labelledby="page-title">
+            <div class="brand-mark" aria-hidden="true">SL</div>
+            <p class="eyebrow">GET STARTED</p>
+            <h1 id="page-title">Create your account</h1>
+            <p class="subtitle">A few details and you’ll be ready to go.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="messages" role="status" aria-live="polite">
+                        {% for category, message in messages %}
+                            <p class="message {{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form id="register-form" method="post" action="{{ url_for('register') }}"
+                  class="auth-form">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" autocomplete="username"
+                       minlength="3" maxlength="100" required>
+
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email"
+                       maxlength="150" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password"
+                       autocomplete="new-password" minlength="8" required>
+                <p class="field-hint">Use at least 8 characters.</p>
+
+                <button class="button" type="submit">Create account</button>
+            </form>
+
+            <p class="switch-link">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+        </section>
+    </main>
+</body>
+</html>

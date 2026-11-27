@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your account dashboard.">
+    <title>{{ dashboard_title }} | Simple Login System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="auth-card dashboard-card" aria-labelledby="page-title">
+            <div class="brand-mark" aria-hidden="true">SL</div>
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h1 id="page-title">{{ dashboard_title }}</h1>
+            <p class="subtitle">You are signed in successfully.</p>
+
+            <div class="account-details">
+                <p><span>Username</span><strong>{{ session["username"] }}</strong></p>
+                <p><span>Role</span><strong class="role-badge">{{ session["role"]|title }}</strong></p>
+            </div>
+
+            <form method="post" action="{{ url_for('logout') }}">
+                <button class="button button-secondary" type="submit">Log out</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

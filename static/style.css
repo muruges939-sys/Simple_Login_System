@@ -1,0 +1,236 @@
+:root {
+    color-scheme: light;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #17233c;
+    background: #f3f7fc;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at top left, rgba(47, 117, 230, 0.1), transparent 42%),
+        #f3f7fc;
+}
+
+.page-shell {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 32px 18px;
+}
+
+.auth-card {
+    width: min(100%, 440px);
+    padding: 40px;
+    border: 1px solid #e6edf6;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 22px 65px rgba(37, 67, 110, 0.11);
+}
+
+.brand-mark {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    margin-bottom: 27px;
+    border-radius: 14px;
+    background: #eaf2ff;
+    color: #2463c5;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.eyebrow {
+    margin: 0 0 9px;
+    color: #3574d4;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+}
+
+h1 {
+    margin: 0;
+    color: #17233c;
+    font-size: clamp(24px, 5vw, 29px);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin: 11px 0 25px;
+    color: #718097;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form label {
+    margin: 0 0 8px;
+    color: #33425a;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.auth-form input {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 19px;
+    padding: 0 14px;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfcfe;
+    color: #17233c;
+    font: inherit;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.auth-form input:focus {
+    border-color: #4282e5;
+    box-shadow: 0 0 0 3px rgba(66, 130, 229, 0.14);
+}
+
+.field-hint {
+    margin: -12px 0 18px;
+    color: #8290a4;
+    font-size: 12px;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 49px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 10px;
+    background: #2868ce;
+    box-shadow: 0 7px 16px rgba(40, 104, 206, 0.2);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+    background: #1f58b3;
+}
+
+.button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(66, 130, 229, 0.45);
+    outline-offset: 3px;
+}
+
+.switch-link {
+    margin: 23px 0 0;
+    color: #718097;
+    font-size: 13px;
+    text-align: center;
+}
+
+a {
+    color: #2868ce;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.messages {
+    margin: -5px 0 19px;
+}
+
+.message {
+    margin: 0;
+    padding: 11px 13px;
+    border: 1px solid;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message + .message {
+    margin-top: 8px;
+}
+
+.message.error {
+    border-color: #f2c8c8;
+    background: #fff5f5;
+    color: #a52b36;
+}
+
+.message.success {
+    border-color: #bde5cd;
+    background: #f1fbf5;
+    color: #17653a;
+}
+
+.account-details {
+    margin: 26px 0;
+    padding: 3px 16px;
+    border: 1px solid #e6edf6;
+    border-radius: 12px;
+    background: #fbfcfe;
+}
+
+.account-details p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 14px 0;
+    color: #718097;
+    font-size: 13px;
+}
+
+.account-details p + p {
+    border-top: 1px solid #e9eef5;
+}
+
+.account-details strong {
+    color: #17233c;
+    font-weight: 650;
+}
+
+.role-badge {
+    color: #2868ce !important;
+}
+
+.button-secondary {
+    background: #eef4fd;
+    box-shadow: none;
+    color: #2459a7;
+}
+
+.button-secondary:hover {
+    background: #e1ecfb;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 24px;
+        border-radius: 16px;
+    }
+}
