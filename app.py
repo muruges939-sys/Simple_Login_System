@@ -18,7 +18,7 @@ app.config["SECRET_KEY"] = os.environ["FLASK_SECRET_KEY"]
 DB_CONFIG = {
     "host": os.environ.get("MYSQL_HOST", "localhost"),
     "user": os.environ.get("MYSQL_USER", "root"),
-    "password": os.environ.get("MYSQL_PASSWORD", ""),
+    "password": os.environ.get("MYSQL_PASSWORD", "741878"),
     "database": os.environ["MYSQL_DATABASE"],
 }
 
